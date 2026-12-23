@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nuclear.tasc-ready.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TASC. Nuclear Pulse</title>
+<style>
+body{margin:0;background:#091e40;color:white;font:16px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;border-top:5px solid #66f0c2;padding:18px}
+a{font-weight:700;color:#70efc6;text-underline-offset:3px}a:focus-visible{outline:3px solid orange}
+p{padding:10px 0 0;border-top:1px solid #456087;margin:12px 0}p a{color:white}
+small{color:#c3dbff;display:block}
+</style>
+<strong>TASC. | Nuclear Pulse</strong>
+<small id="date" role="status">Checking the latest review…</small>
+<div id="links"></div>
+<a href="https://nuclear.tasc-ready.com/subscribe?via=widget" target="_blank" rel="noopener noreferrer">Get the free Nuclear Brief ↗</a>
+<script>
+(async()=>{
+  const origin='https://nuclear.tasc-ready.com';
+  const date=document.getElementById('date');
+  const beat=new URLSearchParams(location.search).get('beat')||'all';
+  if(!['all','tech','business','policy','science','climate'].includes(beat)){date.textContent='Unknown topic.';return}
+  try{
+    const response=await fetch(origin+'/feed.json'+(beat==='all'?'':'?beat='+beat),{
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(12000)
+    });
+    if(!response.ok)throw Error();
+    const feed=await response.json();
+    const stories=feed.items.filter(s=>s.id.startsWith(origin+'/pulse/#pulse-story-')).slice(0,3);
+    date.textContent=(feed._tasc.cached?'Cached · ':'')+'Reviewed '+feed._tasc.reviewed+(stories.length?'':' · No current matches');
+    for(const story of stories){
+      const p=document.createElement('p'),label=document.createElement('small'),a=document.createElement('a');
+      label.textContent=story.date_published.slice(0,10)+' · '+story._tasc.region;
+      a.textContent=story.title;
+      a.href=story.id.replace('/pulse/#','/pulse/?via=widget#');
+      a.target='_blank';a.rel='noopener noreferrer';
+      p.append(label,a);document.getElementById('links').append(p);
+    }
+  }catch{date.textContent='Pulse is temporarily unavailable.'}
+})();
+</script>
+</html>
