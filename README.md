@@ -4,6 +4,25 @@
 
 Use the current public edition to answer a question, follow a beat or add three dated headlines to a website. Every story links to its publisher. No API key, package installation or TASC account is required. Check any costs with your own host or AI service.
 
+## Connect without installing a package
+
+Add `https://nuclear.tasc-ready.com/agents/mcp` to a client supporting Streamable HTTP. The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.tasc-ready.nuclear%2Fpulse/versions/latest) is `com.tasc-ready.nuclear/pulse`. Use either this remote connection or the local reader below. The remote service receives your query, so use only public keywords.
+
+- `list_nuclear_feeds` returns the seven specialist feeds and their follow links.
+- `search_nuclear_pulse` searches a feed. Try `{"feed":"projects","query":"Canada","limit":3}`. Use `all` for the general Pulse edition or `jobs` for dated employer listings. Always check the employer before applying.
+
+[Import all seven feeds](https://nuclear.tasc-ready.com/agents/specialists.opml) or choose one. Deduplicate by item ID when combining feeds.
+
+| Specialist | Feed key | Reader | Agent |
+| --- | --- | --- | --- |
+| [CANDU Watch](https://nuclear.tasc-ready.com/agents/feeds/candu) | `candu` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/candu.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/candu.json) |
+| [Nuclear Supply Chain Radar](https://nuclear.tasc-ready.com/agents/feeds/supply-chain) | `supply-chain` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/supply-chain.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/supply-chain.json) |
+| [Nuclear Jobs Watch](https://nuclear.tasc-ready.com/agents/feeds/jobs) | `jobs` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/jobs.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/jobs.json) |
+| [Fusion Frontier](https://nuclear.tasc-ready.com/agents/feeds/fusion) | `fusion` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/fusion.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/fusion.json) |
+| [AI Power Watch](https://nuclear.tasc-ready.com/agents/feeds/ai-power) | `ai-power` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/ai-power.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/ai-power.json) |
+| [Regulatory Radar](https://nuclear.tasc-ready.com/agents/feeds/regulatory) | `regulatory` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/regulatory.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/regulatory.json) |
+| [Nuclear Project Watch](https://nuclear.tasc-ready.com/agents/feeds/projects) | `projects` | [RSS](https://nuclear.tasc-ready.com/agents/feeds/projects.xml) | [JSON](https://nuclear.tasc-ready.com/agents/feeds/projects.json) |
+
 ## A daily briefing in your own assistant
 
 Copy this into a web-enabled reader. Replace Canada with a public topic of interest.
